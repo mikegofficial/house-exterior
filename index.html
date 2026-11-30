@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>House Exterior — Interactive Vector Elevations</title>
+  <title>House Exterior — 2D Renders &amp; Vector Elevations</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4e89'/%3E%3Cpath d='M5 23h22v-9L17 8 5 13v10zm4-3v-5l8-3.2L23 15v5H9z' fill='%23fff'/%3E%3C/svg%3E" />
-  <meta name="description" content="Interactive pure-vector architectural exterior elevations viewer (North, East, South, West) with true-scale height and area measurements, level datum guides, finish callouts, and glazing schedules." />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <meta name="description" content="Interactive 2D photorealistic architectural renders and pure-vector CAD exterior elevations (North, East, South, West) with split-wipe comparison, true-scale measurements, and full 21-render gallery." />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <div class="app-shell">
@@ -21,14 +21,14 @@
         </button>
         <div class="brand-title">
           <h1>House Exterior</h1>
-          <span class="brand-subtitle">Exterior Elevations · North, East, South &amp; West · 1/4" = 1'-0"</span>
+          <span class="brand-subtitle">2D Renders &amp; CAD Elevations · N / E / S / W</span>
         </div>
       </div>
 
       <!-- Elevation View Switcher -->
       <nav class="sheet-tabs" role="tablist" aria-label="Exterior Elevations">
         <button class="sheet-tab active" data-view="all" role="tab" aria-selected="true" title="All 4 Elevations Board (Key 1)">
-          <span class="sheet-code">ALL</span> 4-Side Board
+          <span class="sheet-code">ALL</span> 4-Side
         </button>
         <button class="sheet-tab" data-view="north" role="tab" aria-selected="false" title="North Elevation (Key 2)">
           <span class="sheet-code">A3.0</span> North
@@ -44,8 +44,24 @@
         </button>
       </nav>
 
-      <!-- Display Themes & Export -->
+      <!-- CAD vs Photorealistic 2D Render Switcher -->
+      <div class="mode-tabs" role="group" aria-label="Render Display Mode">
+        <button class="mode-tab active" data-mode="cad" title="Pure Vector CAD Linework (Key V)">CAD Vector</button>
+        <button class="mode-tab" data-mode="render" title="Photorealistic 2D Orthographic Renders (Key R)">2D Render</button>
+        <button class="mode-tab" data-mode="compare" title="Overlay / Wipe Compare CAD vs 2D Render (Key C)">Compare</button>
+      </div>
+
+      <!-- Display Themes, Gallery & Companion Links -->
       <div class="topbar-actions">
+        <button id="btn-open-gallery" class="icon-btn cta-gallery-btn" title="Browse All 21 Exterior &amp; Interior 2D Renders (Key G)">
+          <span>All 2D Renders (21)</span>
+        </button>
+        <a href="https://mikegofficial.github.io/house-floorplan/" class="icon-btn" title="Open Interactive 2D Vector Floorplan">
+          <span>2D Plan</span>
+        </a>
+        <a href="https://mikegofficial.github.io/3d-render/" class="icon-btn" title="Open Interactive 3D Floorplan Walkthrough">
+          <span>3D Walk</span>
+        </a>
         <div class="theme-picker" role="group" aria-label="Vector Display Theme">
           <button class="theme-swatch swatch-paper active" data-theme="paper" title="Drafting Paper Theme" aria-label="Drafting Paper Theme"></button>
           <button class="theme-swatch swatch-white" data-theme="white" title="Studio White Theme" aria-label="Studio White Theme"></button>
@@ -60,7 +76,7 @@
           </svg>
           <span>SVG</span>
         </button>
-        <button id="btn-print" class="icon-btn" title="Print Vector Elevation">
+        <button id="btn-print" class="icon-btn" title="Print Elevation">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="6 9 6 2 18 2 18 9" />
             <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
@@ -80,8 +96,19 @@
         </div>
 
         <div class="sidebar-body">
-          <!-- Panel 1: Views, Guides & Quick Details -->
+          <!-- Panel 1: Views, 2D Renders & Quick Details -->
           <section id="panel-views" class="sidebar-panel active">
+            <div class="section-label">Photorealistic 2D Renders</div>
+            <div class="render-promo-card">
+              <div class="render-mode-pills">
+                <button type="button" class="mini-mode-btn active" data-mode="cad">CAD Vector</button>
+                <button type="button" class="mini-mode-btn" data-mode="render">2D Render</button>
+                <button type="button" class="mini-mode-btn" data-mode="compare">Compare</button>
+              </div>
+              <p class="render-promo-note">Flip between 10.06.26 vector CAD drawings and calibrated 2D orthographic renders (North, East, South, West) — or browse all 21 exterior &amp; interior room renders.</p>
+              <button type="button" id="btn-sidebar-gallery" class="sidebar-gallery-btn">Open All 21 2D Renders Gallery →</button>
+            </div>
+
             <div class="section-label">Elevation Display Aids</div>
 
             <div class="layer-card">
@@ -232,14 +259,25 @@
         </div>
       </aside>
 
-      <!-- Infinite Vector Canvas -->
-      <main id="viewport" class="viewport-wrap" role="main" aria-label="Interactive Vector Exterior Elevations Canvas">
+      <!-- Infinite Vector & Calibrated 2D Render Canvas -->
+      <main id="viewport" class="viewport-wrap" role="main" aria-label="Interactive Exterior Elevations Canvas">
         <svg id="elev-svg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
           <defs id="elev-defs"></defs>
+          <defs id="render-clip-defs"></defs>
+          <g id="slot-renders"></g>
           <g id="elev-stage"></g>
+          <g id="slot-wipe-line"></g>
           <g id="slot-datums"></g>
           <g id="slot-measurements"></g>
         </svg>
+
+        <!-- Floating Compare CAD vs 2D Render Banner -->
+        <div id="compare-banner" class="compare-banner" role="region" aria-label="CAD vs 2D Render Compare Controls">
+          <button id="btn-cmp-wipe" class="mini-btn active" type="button">Split Wipe</button>
+          <button id="btn-cmp-blend" class="mini-btn" type="button">Overlay CAD</button>
+          <span id="compare-slider-lbl" class="compare-lbl">Split: 50%</span>
+          <input id="compare-slider" type="range" min="0" max="100" value="50" aria-label="Compare split or CAD overlay percentage" />
+        </div>
 
         <!-- Active Measurement Banner -->
         <div id="measure-banner" class="measure-banner" role="status">
@@ -254,7 +292,7 @@
         <!-- Top-Right Active View Badge -->
         <div class="hud-badge" aria-hidden="true">
           <span id="hud-sheet" class="hud-sheet">ALL 4 ELEVATIONS · A3.0 / A3.1</span>
-          <span class="hud-scale">1/4" = 1'-0" · TRUE VECTOR</span>
+          <span id="hud-mode-sub" class="hud-scale">1/4" = 1'-0" · TRUE VECTOR</span>
         </div>
 
         <!-- Bottom-Left Dynamic Scale Bar -->
@@ -283,6 +321,12 @@
           </button>
           <button id="btn-fit" class="icon-btn" title="Fit to Screen (0)">Fit</button>
           <div class="dock-sep"></div>
+          <button id="btn-quick-render" class="icon-btn" title="Toggle 2D Photorealistic Render (R)">
+            <span>2D Render</span>
+          </button>
+          <button id="btn-quick-compare" class="icon-btn" title="Toggle CAD + 2D Render Compare (C)">
+            <span>Compare</span>
+          </button>
           <button id="btn-measure" class="icon-btn" title="Measure Height, Width or Wall Area (M)">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" />
@@ -306,7 +350,36 @@
     </div>
   </div>
 
-  <script src="layers/exterior-data.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <!-- Full 21-Plate Exterior & Interior 2D Render Gallery Modal -->
+  <div id="ext-gallery-modal" class="ext-gallery-modal" role="dialog" aria-modal="true" aria-label="All 2D Renders Gallery">
+    <div class="ext-gallery-sheet">
+      <div class="ext-gallery-head">
+        <div>
+          <span class="ext-gallery-kicker">10.06.26 ARCHITECTURAL SET &amp; DESIGN BOARDS</span>
+          <h2 class="ext-gallery-title">All 2D Exterior &amp; Interior Renders (21)</h2>
+        </div>
+        <div class="ext-gallery-filters">
+          <button type="button" class="ext-gal-filter active" data-gal-cat="all">All (21)</button>
+          <button type="button" class="ext-gal-filter" data-gal-cat="exterior">Exterior &amp; Pool (5)</button>
+          <button type="button" class="ext-gal-filter" data-gal-cat="second">2nd Floor (6)</button>
+          <button type="button" class="ext-gal-filter" data-gal-cat="first">1st Fl &amp; ADU (10)</button>
+        </div>
+        <button type="button" id="btn-close-ext-gallery" class="icon-btn" aria-label="Close gallery">✕</button>
+      </div>
+      <div id="ext-gallery-grid" class="ext-gallery-grid"></div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Lightbox -->
+  <div id="ext-lightbox" class="ext-lightbox" role="dialog" aria-label="Expanded 2D Render">
+    <button type="button" id="ext-lb-prev" class="ext-lb-nav ext-lb-prev" aria-label="Previous render">‹</button>
+    <img id="ext-lb-img" src="renders/north.jpg" alt="Expanded architectural render" />
+    <button type="button" id="ext-lb-next" class="ext-lb-nav ext-lb-next" aria-label="Next render">›</button>
+    <button type="button" id="ext-lb-close" class="ext-lb-close" aria-label="Close">✕</button>
+    <div id="ext-lb-caption" class="ext-lb-caption"></div>
+  </div>
+
+  <script src="layers/exterior-data.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

@@ -69,8 +69,47 @@
     ["V", "1'-4\"",  "10'-0\"",  "5", "GLASS BLOCK", "North & East 10' tall glass-block strips"],
   ];
 
+  // Calibrated 1/4" = 1'-0" SVG world coordinates for each orthographic 2D render (y=0 is 1st Fl 0'-0")
+  const RENDER_RECTS = {
+    north: { src: "renders/north.jpg?v=5", x: -611.76,  y: -569.23, w: 1139.77, h: 628.81,  clipW: 1180 },
+    east:  { src: "renders/east.jpg?v=5",  x: -1179.79, y: -865.28, w: 2346.59, h: 1108.85, clipW: 2320 },
+    south: { src: "renders/south.jpg?v=5", x: -432.00,  y: -570.82, w: 1012.00, h: 654.96,  clipW: 1180 },
+    west:  { src: "renders/west.jpg?v=5",  x: -1173.00, y: -774.13, w: 2215.00, h: 943.66,  clipW: 2320 },
+  };
+
+  const R3D_BASE = "https://mikegofficial.github.io/3d-render";
+  const GALLERY_ITEMS = [
+    // Exterior (5)
+    { category: "exterior", badge: "A3.0-1 · NORTH", title: "North Front Orthographic Elevation", subtitle: "Curved Iron Ore vertical brick entry, twin 10' glass-block slots V, black B&B channel & 4:12 overhang", image: "renders/north.jpg?v=5", viewKey: "north" },
+    { category: "exterior", badge: "A3.0-2 · EAST",  title: "East Courtyard, Garage & ADU Elevation", subtitle: "2nd-story matte black Board & Batten band, arched steel pool doors 108, curved dining bay D & ADU brick", image: "renders/east.jpg?v=5", viewKey: "east" },
+    { category: "exterior", badge: "A3.1-3 · SOUTH", title: "South ADU & Vaulted Primary Elevation", subtitle: "ADU south slots B & 3-bay glazed door 301, curved brick corner, 9'×6' primary slider N & black B&B panel", image: "renders/south.jpg?v=5", viewKey: "south" },
+    { category: "exterior", badge: "A3.1-4 · WEST",  title: "West Standing-Seam Roof, Carport & ADU", subtitle: "4:12 standing-seam roof w/ Skylight T, clerestory awning O, open carport breezeway & ADU shed roof", image: "renders/west.jpg?v=5", viewKey: "west" },
+    { category: "exterior", badge: "A1.0 · COURTYARD", title: "East Courtyard & Raised D-Pool", subtitle: "Dragon-scale tiled raised D-shaped plunge pool, breeze-block screen & twin arched living room doors", image: "renders/pool-courtyard.jpg?v=5", walkUrl: `${R3D_BASE}/?room=pool-courtyard` },
+    // 2nd Floor (6)
+    { category: "second", badge: "2ND FL · A2.1", title: "Vaulted Primary Bedroom", subtitle: "4:12 wood ceiling, gothic damask wallpaper on curved SE wall, fluted walnut arch & twin pocket doors 207/208", image: `${R3D_BASE}/assets/primary-bedroom.jpg?v=5`, walkUrl: `${R3D_BASE}/?room=primary-bdrm&walk=1` },
+    { category: "second", badge: "2ND FL · A5.2", title: "Primary Bath Sanctuary (Bath 3)", subtitle: "72\" black clawfoot tub under Skylight T, B&W star-and-cross mosaic floor & double walk-in shower", image: `${R3D_BASE}/assets/primary-bath.jpg?v=5`, walkUrl: `${R3D_BASE}/?room=bath-3&walk=1` },
+    { category: "second", badge: "2ND FL · A2.1", title: "Primary Walk-In Closet", subtitle: "18'-6\" dark stained walnut custom wardrobe under 9'×2' operable clerestory awning window O", image: `${R3D_BASE}/assets/primary-closet.jpg?v=5`, walkUrl: `${R3D_BASE}/?room=primary-clst&walk=1` },
+    { category: "second", badge: "2ND FL · A5.2", title: "Upstairs Laundry & Utility Room", subtitle: "Side-by-side graphite washer/dryer + steam closet, leathered Infiniti Black counter & pull-out hamper", image: `${R3D_BASE}/assets/laundry-room.jpg?v=5`, walkUrl: `${R3D_BASE}/?room=laundry&walk=1` },
+    { category: "second", badge: "2ND FL · A2.1", title: "Upstairs Game Room", subtitle: "9' perimeter LED cove, tambour reed wainscot, 3D sculpted wave wall & built-in dual workstation", image: `${R3D_BASE}/assets/game-room.jpg?v=5`, walkUrl: `${R3D_BASE}/?room=game-room&walk=1` },
+    { category: "second", badge: "2ND FL · A5.2", title: "Game Bath (Bath 2)", subtitle: "Bijoux Black terrazzo 24\"×48\" slabs, glass-brick walk-in shower & clerestory window R", image: `${R3D_BASE}/assets/game-bath.jpg?v=5`, walkUrl: `${R3D_BASE}/?room=bath-2&walk=1` },
+    // 1st Floor & ADU (10)
+    { category: "first", badge: "1ST FL · A5.2", title: "Front Entry & Curved Stair", subtitle: "Diagonal B&W checkerboard tile, curved stair wall w/ walnut rail & wide-fluted stained walnut arch", image: `${R3D_BASE}/assets/entry-stair.jpg?v=5`, walkUrl: `${R3D_BASE}/?room=entry&walk=1` },
+    { category: "first", badge: "1ST FL · A5.1", title: "Reading Nook", subtitle: "Moody gothic wallpaper, floor-to-ceiling collectibles shelving, twin 10' glass blocks V & linear hearth", image: `${R3D_BASE}/assets/reading-nook.jpg?v=5`, walkUrl: `${R3D_BASE}/?room=reading-nook&walk=1` },
+    { category: "first", badge: "1ST FL · A5.1", title: "Pool / Powder Bath", subtitle: "Full-height Marigold metallic tile, floating stone vanity, pocket door 104 & courtyard pool door 105", image: `${R3D_BASE}/assets/pool-bath.jpg?v=5`, walkUrl: `${R3D_BASE}/?room=powder&walk=1` },
+    { category: "first", badge: "1ST FL · A2.0", title: "Study / Downstairs Office", subtitle: "Arched walnut door 101, floating corner workstation, 59\" live-edge shelves & moody rich wall palette", image: `${R3D_BASE}/assets/office-study.jpg?v=5`, walkUrl: `${R3D_BASE}/?room=office&walk=1` },
+    { category: "first", badge: "1ST FL · A5.1", title: "Office Bath (Bath 1)", subtitle: "3D sculpted black chevron shower tile, emerald porcelain floor & remnant Avocatus stone vanity", image: `${R3D_BASE}/assets/office-bath.jpg?v=5`, walkUrl: `${R3D_BASE}/?room=bath-1&walk=1` },
+    { category: "first", badge: "1ST FL · A5.1", title: "Living Room & Courtyard Arches", subtitle: "12'×10' arched black steel French doors & sidelites (108), variegated wood slats & sunken lounge", image: `${R3D_BASE}/assets/living-arches.jpg?v=5`, walkUrl: `${R3D_BASE}/?room=living&walk=1` },
+    { category: "first", badge: "1ST FL · A5.1", title: "Kitchen & Avocatus Quartzite Island", subtitle: "10'-4\" Avocatus green quartzite island w/ tambour reed base, vertical black-stained walnut & dark bronze", image: `${R3D_BASE}/assets/kitchen-avocatus.jpg?v=5`, walkUrl: `${R3D_BASE}/?room=kitchen&walk=1` },
+    { category: "first", badge: "1ST FL · A5.1", title: "Curved Dining Banquette", subtitle: "Built-in Crypton curved bench beneath 4× curved windows D, Wenge table & 3× faceted pendants", image: `${R3D_BASE}/assets/dining-banquette.jpg?v=5`, walkUrl: `${R3D_BASE}/?room=dining&walk=1` },
+    { category: "first", badge: "1ST FL · A5.1", title: "Mud Room, Pantry & Dog Station", subtitle: "12'×2' glass-block ribbon U, matte Fenix & walnut pantry, U.C. dog kennel & recessed bowl alcove", image: `${R3D_BASE}/assets/mud-room.jpg?v=5`, walkUrl: `${R3D_BASE}/?room=mud-room&walk=1` },
+    { category: "first", badge: "DETACHED ADU · A5.2", title: "Detached Rear ADU Living & Kitchenette", subtitle: "Two-tone matte Fenix cabinetry, Black Diamond stone, stainless suite & twin 10' glass-block slots V", image: `${R3D_BASE}/assets/adu-suite.jpg?v=5`, walkUrl: `${R3D_BASE}/?room=adu-living&walk=1` },
+  ];
+
   const state = {
     view: "all",
+    mode: "cad", // "cad" | "render" | "compare"
+    compareType: "wipe", // "wipe" | "blend"
+    comparePct: 50,
     theme: "paper",
     showDatums: false,
     showShadows: true,
@@ -86,12 +125,15 @@
   const svg = document.getElementById("elev-svg");
   const viewport = document.getElementById("viewport");
   const defsEl = document.getElementById("elev-defs");
+  const renderClipDefs = document.getElementById("render-clip-defs");
+  const rendersSlot = document.getElementById("slot-renders");
   const stageEl = document.getElementById("elev-stage");
+  const wipeSlot = document.getElementById("slot-wipe-line");
   const datumsSlot = document.getElementById("slot-datums");
   const measureSlot = document.getElementById("slot-measurements");
 
   // ========================================================================
-  // 1. Mount Vector Definitions & Render Active Elevation / 4-Side Board
+  // 1. Mount Vector Definitions, Calibrated 2D Renders & Compare Overlay
   // ========================================================================
   function initDefs() {
     const data = window.EXTERIOR_LAYERS;
@@ -105,55 +147,178 @@
     defsEl.innerHTML = allDefs;
   }
 
+  function makeBoardCaption(slot) {
+    const captionG = document.createElementNS(SVG_NS, "g");
+    captionG.setAttribute("style", "cursor:pointer");
+    const ruleW = slot.key === "east" || slot.key === "west" ? 2100 : 1080;
+    const rule = document.createElementNS(SVG_NS, "line");
+    rule.setAttribute("x1", -ruleW / 2);
+    rule.setAttribute("x2", ruleW / 2);
+    rule.setAttribute("y1", 86);
+    rule.setAttribute("y2", 86);
+    rule.setAttribute("class", "board-rule");
+    captionG.appendChild(rule);
+
+    const title = document.createElementNS(SVG_NS, "text");
+    title.setAttribute("x", -ruleW / 2);
+    title.setAttribute("y", 114);
+    title.setAttribute("font-size", "22");
+    title.setAttribute("class", "board-title");
+    title.textContent = slot.label;
+    captionG.appendChild(title);
+
+    const sub = document.createElementNS(SVG_NS, "text");
+    sub.setAttribute("x", ruleW / 2);
+    sub.setAttribute("y", 114);
+    sub.setAttribute("font-size", "16");
+    sub.setAttribute("text-anchor", "end");
+    sub.setAttribute("class", "board-sub");
+    sub.textContent = `${slot.code} · CLICK TO ISOLATE`;
+    captionG.appendChild(sub);
+
+    captionG.addEventListener("click", () => setView(slot.key, true));
+    return captionG;
+  }
+
+  function createCalibratedRenderImage(key, clipId) {
+    const r = RENDER_RECTS[key];
+    const img = document.createElementNS(SVG_NS, "image");
+    img.setAttribute("href", r.src);
+    img.setAttribute("x", r.x);
+    img.setAttribute("y", r.y);
+    img.setAttribute("width", r.w);
+    img.setAttribute("height", r.h);
+    img.setAttribute("preserveAspectRatio", "none");
+    if (clipId) img.setAttribute("clip-path", `url(#${clipId})`);
+    return img;
+  }
+
+  function updateCompareVisuals() {
+    wipeSlot.innerHTML = "";
+    stageEl.style.opacity = "1";
+    stageEl.removeAttribute("clip-path");
+    rendersSlot.removeAttribute("clip-path");
+
+    const cmpBanner = document.getElementById("compare-banner");
+    cmpBanner?.classList.toggle("visible", state.mode === "compare");
+
+    const subEl = document.getElementById("hud-mode-sub");
+    if (subEl) {
+      subEl.textContent =
+        state.mode === "render"
+          ? "1/4\" = 1'-0\" · 2D ORTHO RENDER"
+          : state.mode === "compare"
+          ? "1/4\" = 1'-0\" · CAD + RENDER COMPARE"
+          : "1/4\" = 1'-0\" · TRUE VECTOR";
+    }
+
+    if (state.mode === "cad") {
+      rendersSlot.style.display = "none";
+      stageEl.style.display = "";
+      return;
+    }
+
+    if (state.mode === "render") {
+      rendersSlot.style.display = "";
+      stageEl.style.display = "none";
+      return;
+    }
+
+    // Compare mode
+    rendersSlot.style.display = "";
+    stageEl.style.display = "";
+
+    const lbl = document.getElementById("compare-slider-lbl");
+    if (state.compareType === "blend") {
+      stageEl.style.opacity = (state.comparePct / 100).toFixed(2);
+      if (lbl) lbl.textContent = `CAD: ${state.comparePct}%`;
+      return;
+    }
+
+    if (lbl) lbl.textContent = `Split: ${state.comparePct}%`;
+    const box = VIEW_META[state.view].box;
+    const minX = box.x - 160;
+    const maxX = box.x + box.w + 160;
+    const minY = box.y - 260;
+    const maxY = box.y + box.h + 260;
+    const splitX = box.x + (box.w * state.comparePct) / 100;
+
+    document.getElementById("wipe-left-clip")?.remove();
+    document.getElementById("wipe-right-clip")?.remove();
+    renderClipDefs.insertAdjacentHTML(
+      "beforeend",
+      `<clipPath id="wipe-left-clip"><rect x="${minX}" y="${minY}" width="${Math.max(0, splitX - minX)}" height="${maxY - minY}" /></clipPath>
+       <clipPath id="wipe-right-clip"><rect x="${splitX}" y="${minY}" width="${Math.max(0, maxX - splitX)}" height="${maxY - minY}" /></clipPath>`
+    );
+    rendersSlot.setAttribute("clip-path", "url(#wipe-left-clip)");
+    stageEl.setAttribute("clip-path", "url(#wipe-right-clip)");
+
+    const rect = viewport.getBoundingClientRect();
+    const u = rect.width ? state.vb.w / rect.width : 1.5;
+    const line = document.createElementNS(SVG_NS, "line");
+    line.setAttribute("x1", splitX);
+    line.setAttribute("x2", splitX);
+    line.setAttribute("y1", state.vb.y);
+    line.setAttribute("y2", state.vb.y + state.vb.h);
+    line.setAttribute("stroke", "var(--ui-accent)");
+    line.setAttribute("stroke-width", (2.2 * u).toFixed(2));
+    wipeSlot.appendChild(line);
+
+    const badgeY = state.vb.y + 76 * u;
+    const bw = 134 * u, bh = 22 * u;
+    const pill = document.createElementNS(SVG_NS, "rect");
+    pill.setAttribute("x", splitX - bw / 2);
+    pill.setAttribute("y", badgeY - bh / 2);
+    pill.setAttribute("width", bw);
+    pill.setAttribute("height", bh);
+    pill.setAttribute("rx", 5 * u);
+    pill.setAttribute("fill", "var(--ui-accent)");
+    wipeSlot.appendChild(pill);
+
+    const ptxt = document.createElementNS(SVG_NS, "text");
+    ptxt.setAttribute("x", splitX);
+    ptxt.setAttribute("y", badgeY);
+    ptxt.setAttribute("text-anchor", "middle");
+    ptxt.setAttribute("dominant-baseline", "central");
+    ptxt.setAttribute("fill", "#ffffff");
+    ptxt.setAttribute("font-family", "monospace");
+    ptxt.setAttribute("font-weight", "700");
+    ptxt.setAttribute("font-size", (10 * u).toFixed(2));
+    ptxt.textContent = "◀ RENDER | CAD ▶";
+    wipeSlot.appendChild(ptxt);
+  }
+
   function renderStage() {
     const data = window.EXTERIOR_LAYERS;
     if (!data) return;
     stageEl.innerHTML = "";
+    rendersSlot.innerHTML = "";
+    renderClipDefs.innerHTML = "";
 
     if (state.view === "all") {
       BOARD_SLOTS.forEach((slot) => {
         const g = document.createElementNS(SVG_NS, "g");
         g.setAttribute("transform", `translate(${slot.tx},${slot.ty})`);
         g.innerHTML = data[slot.key].body;
-
-        // Clean architectural caption below each elevation (click to focus that elevation!)
-        const captionG = document.createElementNS(SVG_NS, "g");
-        captionG.setAttribute("style", "cursor:pointer");
-        const ruleW = slot.key === "east" || slot.key === "west" ? 2100 : 1080;
-        const rule = document.createElementNS(SVG_NS, "line");
-        rule.setAttribute("x1", -ruleW / 2);
-        rule.setAttribute("x2", ruleW / 2);
-        rule.setAttribute("y1", 86);
-        rule.setAttribute("y2", 86);
-        rule.setAttribute("class", "board-rule");
-        captionG.appendChild(rule);
-
-        const title = document.createElementNS(SVG_NS, "text");
-        title.setAttribute("x", -ruleW / 2);
-        title.setAttribute("y", 114);
-        title.setAttribute("font-size", "22");
-        title.setAttribute("class", "board-title");
-        title.textContent = slot.label;
-        captionG.appendChild(title);
-
-        const sub = document.createElementNS(SVG_NS, "text");
-        sub.setAttribute("x", ruleW / 2);
-        sub.setAttribute("y", 114);
-        sub.setAttribute("font-size", "16");
-        sub.setAttribute("text-anchor", "end");
-        sub.setAttribute("class", "board-sub");
-        sub.textContent = `${slot.code} · CLICK TO ISOLATE`;
-        captionG.appendChild(sub);
-
-        captionG.addEventListener("click", () => setView(slot.key, true));
-        g.appendChild(captionG);
+        g.appendChild(makeBoardCaption(slot));
         stageEl.appendChild(g);
+
+        const cw = RENDER_RECTS[slot.key].clipW;
+        const cid = `slot-clip-${slot.key}`;
+        renderClipDefs.innerHTML += `<clipPath id="${cid}"><rect x="${-cw / 2}" y="-565" width="${cw}" height="640" rx="8" /></clipPath>`;
+        const rg = document.createElementNS(SVG_NS, "g");
+        rg.setAttribute("transform", `translate(${slot.tx},${slot.ty})`);
+        rg.appendChild(createCalibratedRenderImage(slot.key, cid));
+        rg.appendChild(makeBoardCaption(slot));
+        rendersSlot.appendChild(rg);
       });
     } else {
       stageEl.innerHTML = data[state.view].body;
+      rendersSlot.appendChild(createCalibratedRenderImage(state.view, null));
     }
 
     stageEl.classList.toggle("hide-shadows", !state.showShadows);
+    updateCompareVisuals();
     renderDatums();
     document.getElementById("hud-sheet").textContent = VIEW_META[state.view].label;
 
@@ -162,6 +327,17 @@
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-selected", active ? "true" : "false");
     });
+    document.querySelectorAll("[data-mode]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.mode === state.mode);
+    });
+    document.getElementById("btn-quick-render")?.classList.toggle("active", state.mode === "render");
+    document.getElementById("btn-quick-compare")?.classList.toggle("active", state.mode === "compare");
+  }
+
+  function setMode(nextMode) {
+    if (!["cad", "render", "compare"].includes(nextMode)) return;
+    state.mode = nextMode;
+    renderStage();
   }
 
   // ========================================================================
@@ -245,6 +421,7 @@
     const { x, y, w, h } = state.vb;
     svg.setAttribute("viewBox", `${x.toFixed(2)} ${y.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)}`);
     updateZoomAndScaleHUD();
+    if (state.mode === "compare" && state.compareType === "wipe") updateCompareVisuals();
     if (state.showDatums) renderDatums();
     renderMeasurements();
   }
@@ -604,15 +781,32 @@ ${datumsSlot.innerHTML}
   window.addEventListener("keydown", (e) => {
     if (e.key === "Shift") { state.shiftDown = true; if (state.measuring && state.measureDraft.length) renderMeasurements(); }
     if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    const lb = document.getElementById("ext-lightbox");
+    const gm = document.getElementById("ext-gallery-modal");
+    if (lb && lb.classList.contains("open")) {
+      if (e.key === "Escape") lb.classList.remove("open");
+      else if (e.key === "ArrowLeft") stepExtLightbox(-1);
+      else if (e.key === "ArrowRight") stepExtLightbox(1);
+      return;
+    }
+    if (gm && gm.classList.contains("open")) {
+      if (e.key === "Escape") gm.classList.remove("open");
+      return;
+    }
     const keys = { "1": "all", "2": "north", "3": "east", "4": "south", "5": "west" };
     if (keys[e.key]) { setView(keys[e.key], true); return; }
     if (e.key === "=" || e.key === "+") { zoomAt(1 / 1.25); return; }
     if (e.key === "-" || e.key === "_") { zoomAt(1.25); return; }
     if (e.key === "0") { fitBox(VIEW_META[state.view].box, true); return; }
-    if (e.key.toLowerCase() === "m") { setMeasuring(!state.measuring); return; }
-    if (e.key.toLowerCase() === "l") { toggleDatums(!state.showDatums); return; }
-    if (e.key.toLowerCase() === "h") { toggleShadows(!state.showShadows); return; }
-    if (e.key.toLowerCase() === "b") { document.getElementById("sidebar").classList.toggle("collapsed"); return; }
+    const k = e.key.toLowerCase();
+    if (k === "v") { setMode("cad"); return; }
+    if (k === "r") { setMode(state.mode === "render" ? "cad" : "render"); return; }
+    if (k === "c") { setMode(state.mode === "compare" ? "cad" : "compare"); return; }
+    if (k === "g") { openExtGallery(); return; }
+    if (k === "m") { setMeasuring(!state.measuring); return; }
+    if (k === "l") { toggleDatums(!state.showDatums); return; }
+    if (k === "h") { toggleShadows(!state.showShadows); return; }
+    if (k === "b") { document.getElementById("sidebar").classList.toggle("collapsed"); return; }
     if (e.key === "Enter" && state.measuring && state.measureMode === "area") { finishAreaDraft(); return; }
     if (e.key === "Escape") {
       if (state.measureDraft.length) { state.measureDraft = []; renderMeasurements(); }
@@ -637,7 +831,78 @@ ${datumsSlot.innerHTML}
   });
 
   // ========================================================================
-  // 7. Wire UI Controls
+  // 7. Full 21-Plate 2D Render Gallery & Lightbox
+  // ========================================================================
+  let galCat = "all";
+  let lbList = [];
+  let lbIdx = 0;
+
+  function filteredGalItems() {
+    return galCat === "all" ? GALLERY_ITEMS : GALLERY_ITEMS.filter((it) => it.category === galCat);
+  }
+
+  function openExtLightbox(idx, list) {
+    lbList = list && list.length ? list : GALLERY_ITEMS;
+    lbIdx = ((idx % lbList.length) + lbList.length) % lbList.length;
+    const it = lbList[lbIdx];
+    document.getElementById("ext-lb-img").src = it.image;
+    document.getElementById("ext-lb-caption").textContent = `${it.badge} · ${it.title} — ${it.subtitle}`;
+    document.getElementById("ext-lightbox").classList.add("open");
+  }
+
+  function stepExtLightbox(delta) {
+    if (!lbList.length) lbList = GALLERY_ITEMS;
+    openExtLightbox(lbIdx + delta, lbList);
+  }
+
+  function renderExtGallery() {
+    const grid = document.getElementById("ext-gallery-grid");
+    if (!grid) return;
+    const list = filteredGalItems();
+    grid.innerHTML = list.map((it, idx) => {
+      const action = it.viewKey
+        ? `<button type="button" class="ext-gal-btn primary" data-open-elev="${it.viewKey}">Compare CAD →</button>`
+        : `<a class="ext-gal-btn primary" href="${it.walkUrl}" target="_blank" rel="noopener">View in 3D ↗</a>`;
+      return `
+        <article class="ext-gal-card">
+          <div class="ext-gal-thumb" data-lb="${idx}">
+            <img src="${it.image}" alt="${it.title}" loading="lazy" />
+            <span class="ext-gal-badge">${it.badge}</span>
+          </div>
+          <div class="ext-gal-body">
+            <div class="ext-gal-name">${it.title}</div>
+            <div class="ext-gal-desc">${it.subtitle}</div>
+            <div class="ext-gal-actions">
+              <button type="button" class="ext-gal-btn" data-lb="${idx}">Full Screen ⤢</button>
+              ${action}
+            </div>
+          </div>
+        </article>`;
+    }).join("");
+
+    grid.querySelectorAll("[data-lb]").forEach((el) => {
+      el.addEventListener("click", () => openExtLightbox(parseInt(el.dataset.lb, 10), list));
+    });
+    grid.querySelectorAll("[data-open-elev]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("ext-gallery-modal").classList.remove("open");
+        state.mode = "compare";
+        setView(btn.dataset.openElev, true);
+      });
+    });
+  }
+
+  function openExtGallery(cat) {
+    if (cat) {
+      galCat = cat;
+      document.querySelectorAll(".ext-gal-filter").forEach((b) => b.classList.toggle("active", b.dataset.galCat === cat));
+    }
+    renderExtGallery();
+    document.getElementById("ext-gallery-modal").classList.add("open");
+  }
+
+  // ========================================================================
+  // 8. Wire UI Controls
   // ========================================================================
   function toggleDatums(on) {
     state.showDatums = on;
@@ -654,6 +919,45 @@ ${datumsSlot.innerHTML}
 
   function bindUI() {
     document.querySelectorAll(".sheet-tab").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view, true)));
+    document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
+    document.getElementById("btn-quick-render")?.addEventListener("click", () => setMode(state.mode === "render" ? "cad" : "render"));
+    document.getElementById("btn-quick-compare")?.addEventListener("click", () => setMode(state.mode === "compare" ? "cad" : "compare"));
+
+    document.getElementById("btn-cmp-wipe")?.addEventListener("click", () => {
+      state.compareType = "wipe";
+      document.getElementById("btn-cmp-wipe").classList.add("active");
+      document.getElementById("btn-cmp-blend").classList.remove("active");
+      updateCompareVisuals();
+    });
+    document.getElementById("btn-cmp-blend")?.addEventListener("click", () => {
+      state.compareType = "blend";
+      document.getElementById("btn-cmp-blend").classList.add("active");
+      document.getElementById("btn-cmp-wipe").classList.remove("active");
+      updateCompareVisuals();
+    });
+    document.getElementById("compare-slider")?.addEventListener("input", (e) => {
+      state.comparePct = parseInt(e.target.value, 10);
+      updateCompareVisuals();
+    });
+
+    const gm = document.getElementById("ext-gallery-modal");
+    document.getElementById("btn-open-gallery")?.addEventListener("click", () => openExtGallery());
+    document.getElementById("btn-sidebar-gallery")?.addEventListener("click", () => openExtGallery());
+    document.getElementById("btn-close-ext-gallery")?.addEventListener("click", () => gm.classList.remove("open"));
+    gm?.addEventListener("click", (e) => { if (e.target === gm) gm.classList.remove("open"); });
+    document.querySelectorAll(".ext-gal-filter").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        galCat = btn.dataset.galCat;
+        document.querySelectorAll(".ext-gal-filter").forEach((b) => b.classList.toggle("active", b === btn));
+        renderExtGallery();
+      });
+    });
+
+    const lb = document.getElementById("ext-lightbox");
+    lb?.addEventListener("click", (e) => { if (e.target === lb || e.target.id === "ext-lb-close") lb.classList.remove("open"); });
+    document.getElementById("ext-lb-prev")?.addEventListener("click", (e) => { e.stopPropagation(); stepExtLightbox(-1); });
+    document.getElementById("ext-lb-next")?.addEventListener("click", (e) => { e.stopPropagation(); stepExtLightbox(1); });
+
     document.getElementById("btn-toggle-sidebar").addEventListener("click", () => {
       document.getElementById("sidebar").classList.toggle("collapsed");
       setTimeout(updateZoomAndScaleHUD, 200);
@@ -709,6 +1013,17 @@ ${datumsSlot.innerHTML}
   initDefs();
   buildGlazingTable();
   bindUI();
+
+  const params = new URLSearchParams(window.location.search);
+  const qView = params.get("view");
+  const qMode = params.get("mode");
+  if (qView && VIEW_META[qView]) state.view = qView;
+  if (qMode && ["cad", "render", "compare"].includes(qMode)) state.mode = qMode;
+
   renderStage();
-  fitBox(VIEW_META.all.box, false);
+  fitBox(VIEW_META[state.view].box, false);
+
+  if (params.get("gallery") === "1") {
+    openExtGallery(params.get("cat") || "all");
+  }
 })();

@@ -1,6 +1,6 @@
-# Interactive Vector Exterior Elevations
+# Interactive 2D Exterior Renders & Vector Elevations
 
-A 100% pure-vector architectural exterior elevations viewer (North, East, South, and West facades) with a 4-side presentation board, calibrated height & area measurement tools, interactive level datum guides, exterior finish specifications, and a searchable glazing schedule.
+Interactive architectural exterior viewer (North, East, South, and West facades) combining **10.06.26 calibrated 2D photorealistic orthographic renders**, **100% pure-vector CAD elevations**, **Split-Wipe / CAD Overlay comparison**, calibrated height & area measurement tools, level datum guides, and a **21-plate Exterior & Interior 2D Render Gallery**.
 
 **Live site (GitHub Pages):** https://mikegofficial.github.io/house-exterior/
 
